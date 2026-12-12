@@ -4,38 +4,41 @@
 
 ### Before you start
 
-- A desktop web browser with an active internet connection (no sign-in required).
-- A Yueju Opera script excerpt in Chinese, or a local file (such as an image, audio clip, video, PDF, or document) that you want to translate or analyze.
+- A desktop web browser with an active internet connection.
+- Active built-in Gemini service quota, or your own OpenAI-compatible API key (such as DeepSeek or OpenAI) configured via **`接入模型`** in the top toolbar.
+- A Yueju Opera script excerpt in Chinese, or a local file (image, audio, video, PDF, or document) to analyze.
 
 ### Steps
 
-1. Open [https://yueyuntranslate.ai.studio/](https://yueyuntranslate.ai.studio/) in your desktop web browser and confirm that **`AI 对话模式`** is selected in the top header.
-2. Confirm that **`上下文记忆`** is toggled on if you want the agent to remember earlier turns in the same conversation.
-3. Click the paperclip icon (**`上传任意文件 (图片/视频/音频/PDF/文档/表格/代码)`**) at the bottom-left of the message box to attach a file, or drag and drop the file directly into the input area.
+1. Open [https://yueyuntranslate.ai.studio/](https://yueyuntranslate.ai.studio/) and confirm that **`AI 对话模式`** is active in the top header.
+2. *(Optional)* Click **`Skill 技能`** at the bottom-left of the composer, choose a translation style preset in **`Skill 技能中心`** (such as **`越剧雅韵 · 经典戏曲英译`**), and click **`完成`**.
+3. Click the paperclip icon (**`上传任意文件 (图片/视频/音频/PDF/文档/表格/代码)`**) to attach your file, or drag and drop it into the composer.
 
-![Upload file button and message composer in AI Chat Mode](assets/task-1.png)
+![Upload file button, Skill selector, and message composer in AI Chat Mode](assets/task-1.png)
 
-4. Type your translation request in the **`输入消息，向 AI 提问或探讨... (Enter 发送)`** box (for example, `帮我把一段戏曲念白转化为中英双语台词对照`), then press `Enter` or click the send button.
+4. Type your request in **`输入消息，向 AI 提问或探讨... (Enter 发送)`** (for example, `请把越剧唱词“天上掉下个林妹妹”转化为中英双语台词对照`), then press `Enter`.
 
 ### Check the result
 
-- The main conversation area displays the agent's Chinese-English bilingual translation or file analysis below your message.
-- The left sidebar updates the current conversation entry under **`历史对话`** and saves it locally (**`本地自动保存`**).
+- The main chat area displays the Chinese-English bilingual translation below your message.
+- Under **`历史对话`** in the left sidebar, **`新对话 1`** automatically renames to match your prompt and updates the message count (for example, **`1 条消息`**).
 
-## Manage the opera knowledge base for video translation
+## Add authoritative translations to the opera knowledge base
 
 ### Before you start
 
 - You have opened [https://yueyuntranslate.ai.studio/](https://yueyuntranslate.ai.studio/) in a desktop web browser.
-- You have authoritative Chinese opera lyrics and their English translations ready if you plan to add custom entries.
+- You have one or more Chinese opera lines and their authoritative English translations ready (either as plain text or in an `.xlsx`, `.xls`, or `.csv` spreadsheet).
 
 ### Steps
 
 1. Click **`视频翻译模式`** in the top header.
-2. Locate the knowledge base bar in the **`导入戏曲 / 视频文件`** card (showing **`戏曲知识库：已挂载 1 个文件 · 10 条权威台词`**) and click **`管理`** (or click **`戏曲知识库 1 文件 · 10 条`** in the top header).
-3. Review the mounted knowledge base file and entries, or add/update your own bilingual opera terminology using the controls inside the dialog. *(Verify after clicking `管理`: replace this note with the exact button label used to add entries or upload a file.)*
-4. Close the management dialog and return to the **`导入戏曲 / 视频文件`** card before importing your video.
+2. On the **`导入戏曲 / 视频文件`** card, locate **`戏曲知识库：已挂载 1 个文件 · 10 条权威台词`** and click **`管理`** to open **`戏曲与台词知识库管理`**.
+3. Add your translation entries using either method:
+   - **Add a single line**: Click **`+ 添加词条`** in the right pane, fill in **`中文原台词`** and **`权威英文翻译`**, and click **`保存词条`**.
+   - **Import a spreadsheet**: Click **`上传 Excel 知识库`** in the left pane and select your `.xlsx`, `.xls`, or `.csv` file.
+4. Enter a Chinese lyric from your added entries into **`实时命中测试沙盒`** (`输入戏词测试，如：天上掉下个林妹妹`) at the bottom-left to test matching, then click **`完成`**.
 
 ### Check the result
 
-- The knowledge base bar in **`视频翻译模式`** reflects the updated file or entry count (for example, showing the newly added entries alongside **`已挂载`**), confirming that the authoritative translations are active for your next video translation task.
+- **`实时命中测试沙盒`** displays your matched authoritative English translation, and the **`戏曲知识库`** status bar in **`视频翻译模式`** updates its total file or entry count. your next video translation task.
