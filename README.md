@@ -1,18 +1,18 @@
 # Yueyun AI Agent (越韵AI翻译智能体)
 
-Yueyun AI Agent is a web-based multimodal AI assistant designed for Yueju Opera (越剧) translation and cultural exploration. It helps users convert Yueju Opera videos with Chinese subtitles into English-subtitled videos, as well as ask questions about opera history, script appreciation, and bilingual line translation.
+Yueyun AI Agent is a web-based multimodal AI assistant designed for Yueju Opera (越剧) video translation and script appreciation. It helps users turn Yueju Opera videos with Chinese lyrics/subtitles into English-subtitled MP4 videos, match authoritative opera translations from a knowledge base, and translate or analyze scripts in multi-turn conversations.
 
 ## Project Overview
 
 - **Product**: Yueyun AI Agent ([https://yueyuntranslate.ai.studio/](https://yueyuntranslate.ai.studio/))
-- **Platform**: Desktop web browser (accessible directly without sign-up or installation)
-- **Intended Reader**: Yueju Opera enthusiasts, cultural promoters, and content creators who want to generate English-subtitled Yueju Opera videos or explore opera scripts without professional video-editing or programming skills.
+- **Platform**: Desktop web browser (no account registration or local software installation required)
+- **Intended Reader**: Yueju Opera enthusiasts, cultural promoters, and content creators who want to generate English-subtitled Yueju Opera videos or translate opera scripts without professional video-editing or programming skills.
 
 ## Key Capabilities
 
-- **Video Translation Mode (`视频翻译模式`)**: Process Yueju Opera videos containing Chinese subtitles to generate videos with English subtitles.
-- **AI Chat Mode (`AI 对话模式`)**: Ask questions about Yueju Opera vocal styles, classic scripts, and Chinese-English dialogue translation, with multi-turn context memory (`上下文记忆`) enabled and conversations auto-saved locally.
-- **Multimodal File Input & Skills**: Upload, drag and drop, or paste images, audio, video, PDFs, documents, spreadsheets, or code, and apply custom `Skill 技能` or connect external models (`接入模型`) alongside the default `Gemini 3.1 Flash Lite` model.
+- **Video Translation Mode (`视频翻译模式`)**: Import `MP4`, `MOV`, `WebM`, or `MKV` videos (up to `500MB`), recognize opera vocals with millisecond timestamp alignment, match entries from the built-in or custom **`戏曲知识库`** (`.xlsx`, `.xls`, `.csv`), and export subtitled `MP4` videos.
+- **AI Chat Mode (`AI 对话模式`)**: Discuss Yueju Opera vocal schools, script appreciation, and Chinese-English line translation with multi-turn **`上下文记忆`** enabled, local auto-save (**`本地自动保存`**), and multimodal file attachments.
+- **Translation Skills & Models**: Apply built-in translation style presets or upload `.md`/`.txt` rules in **`Skill 技能`** (applied across both chat and video translation), switch among built-in Google Gemini models (default: **`Gemini 3.1 Flash Lite`**), or connect custom OpenAI-compatible APIs (such as DeepSeek, OpenAI, or Qwen) via **`接入模型`**.
 
 ## Guides
 
@@ -21,4 +21,4 @@ Yueyun AI Agent is a web-based multimodal AI assistant designed for Yueju Opera 
 
 ## Reference
 
-Reference: [GitHub Hello World tutorial](https://docs.github.com/en/get-started/using-github/hello-world). I placed the product overview and prerequisites before the task steps in my guides and added a clear success check at the end so readers can verify their results.
+Reference: [GitHub Hello World tutorial](https://docs.github.com/en/get-started/using-github/hello-world). I placed the product overview and verified prerequisites before the numbered steps in my guides and ended each task with an observable success check.
