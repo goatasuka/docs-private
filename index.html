@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Yueyun AI Agent — Documentation Portal</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --sidebar: #f1f5f9;
+      --border: #e2e8f0;
+      --fg: #0f172a;
+      --muted: #64748b;
+      --primary: #6d28d9;
+      --primary-fg: #ffffff;
+      --secondary: #ede9fe;
+      --link: #6d28d9;
+      --code-bg: #f1f5f9;
+    }
+    [data-theme="dark"] {
+      --bg: #0b0e1a;
+      --card: #131728;
+      --sidebar: #171c30;
+      --border: #262e4d;
+      --fg: #f1f5f9;
+      --muted: #94a3b8;
+      --primary: #7c3aed;
+      --primary-fg: #ffffff;
+      --secondary: #1e243d;
+      --link: #a78bfa;
+      --code-bg: #1e253e;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Microsoft YaHei", sans-serif;
+      background: var(--bg);
+      color: var(--fg);
+      line-height: 1.6;
+    }
+    .container { max-width: 1140px; margin: 0 auto; padding: 20px; }
+    .header {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .logo {
+      width: 40px; height: 40px; border-radius: 10px;
+      background: linear-gradient(135deg, #7c3aed, #4f46e5);
+      color: #fff; font-weight: 700; display: flex; align-items: center; justify-content: center;
+      font-size: 18px;
+    }
+    .brand h1 { margin: 0; font-size: 18px; }
+    .brand p { margin: 2px 0 0; font-size: 12px; color: var(--muted); }
+    .header-actions { display: flex; align-items: center; gap: 8px; }
+    .btn {
+      font-size: 12px; padding: 7px 12px; border-radius: 8px;
+      border: 1px solid var(--border); background: var(--card); color: var(--fg);
+      cursor: pointer; text-decoration: none; font-weight: 500; display: inline-flex; align-items: center; gap: 6px;
+    }
+    .btn:hover { background: var(--secondary); }
+    .btn-primary { background: var(--primary); color: var(--primary-fg); border-color: var(--primary); }
+    .btn-primary:hover { opacity: 0.92; background: var(--primary); }
+    .layout { display: grid; grid-template-columns: 260px 1fr; gap: 16px; align-items: start; }
+    @media (max-width: 780px) { .layout { grid-template-columns: 1fr; } }
+    .sidebar {
+      background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 14px;
+    }
+    .sidebar-title {
+      font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em;
+      color: var(--muted); font-weight: 600; margin-bottom: 10px; display: flex; justify-content: space-between;
+    }
+    .nav-btn {
+      width: 100%; text-align: left; padding: 9px 12px; border-radius: 9px;
+      border: 1px solid transparent; background: transparent; color: var(--fg);
+      font-size: 13px; cursor: pointer; display: flex; justify-content: space-between; align-items: center;
+      margin-bottom: 4px; font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+    }
+    .nav-btn:hover { background: var(--secondary); }
+    .nav-btn.active { background: var(--secondary); border-color: var(--primary); font-weight: 600; }
+    .badge { font-size: 11px; color: var(--muted); font-family: sans-serif; }
+    .progress-box { border-top: 1px solid var(--border); margin-top: 12px; padding-top: 12px; font-size: 12px; }
+    .progress-track { height: 7px; background: var(--secondary); border-radius: 999px; overflow: hidden; margin: 8px 0; }
+    .progress-fill { height: 100%; background: var(--primary); width: 0%; transition: width 0.25s ease; }
+    .viewer {
+      background: var(--card); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; min-width: 0;
+    }
+    .toolbar {
+      background: var(--sidebar); border-bottom: 1px solid var(--border);
+      padding: 10px 18px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px;
+    }
+    .filepath { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: 12px; }
+    .filepath span { color: var(--muted); }
+    .segmented { display: inline-flex; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; }
+    .segmented button {
+      border: 0; background: var(--card); color: var(--muted); font-size: 12px; padding: 5px 10px; cursor: pointer;
+    }
+    .segmented button.active { background: var(--primary); color: var(--primary-fg); font-weight: 600; }
+    .content { padding: 24px; }
+    .hidden { display: none !important; }
+    h2 { margin: 0 0 8px; font-size: 22px; }
+    h3 { margin: 22px 0 10px; font-size: 16px; }
+    p { margin: 0 0 12px; font-size: 14px; }
+    .muted { color: var(--muted); }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+      font-size: 12px; background: var(--code-bg); padding: 2px 6px; border-radius: 5px;
+    }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    @media (max-width: 680px) { .grid-3, .grid-2 { grid-template-columns: 1fr; } }
+    .box {
+      border: 1px solid var(--border); background: var(--bg); border-radius: 10px; padding: 14px; font-size: 13px;
+    }
+    .guide-card {
+      border: 1px solid var(--border); background: var(--bg); border-radius: 12px; padding: 16px;
+      text-align: left; cursor: pointer; color: var(--fg); width: 100%; transition: border-color 0.15s, background 0.15s;
+    }
+    .guide-card:hover { border-color: var(--primary); background: var(--secondary); }
+    .guide-card-title { color: var(--link); font-weight: 600; font-size: 14px; margin-bottom: 6px; display: flex; justify-content: space-between; }
+    .step-item {
+      display: flex; align-items: flex-start; gap: 10px; padding: 11px 13px;
+      border: 1px solid var(--border); border-radius: 10px; margin-bottom: 8px; cursor: pointer; font-size: 13.5px;
+    }
+    .step-item:hover { background: var(--secondary); }
+    .step-item input { margin-top: 4px; accent-color: var(--primary); }
+    a { color: var(--link); }
+    figure {
+      margin: 12px 0; padding: 14px; border: 1px solid var(--border); border-radius: 12px; background: var(--bg);
+    }
+    figure img { max-width: 100%; height: auto; border-radius: 8px; border: 1px solid var(--border); display: block; }
+    figcaption { font-size: 12px; color: var(--muted); margin-top: 8px; }
+    pre {
+      margin: 0; padding: 16px; border-radius: 10px; border: 1px solid var(--border);
+      background: var(--bg); font-size: 12.5px; white-space: pre-wrap; word-break: break-word;
+      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+    }
+    hr { border: 0; border-top: 1px solid var(--border); margin: 26px 0; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <div class="brand">
+        <div class="logo">越</div>
+        <div>
+          <h1>Yueyun AI Agent Documentation</h1>
+          <p>越韵AI翻译智能体 · Interactive Docs-as-Code Portal (README · Quick Start · User Guide)</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button class="btn" onclick="toggleTheme()" id="theme-btn">🌗 Theme</button>
+        <a class="btn btn-primary" href="https://yueyuntranslate.ai.studio/" target="_blank" rel="noopener noreferrer">
+          Open Live Agent ↗
+        </a>
+      </div>
+    </header>
+
+    <div class="layout">
+      <aside class="sidebar">
+        <div class="sidebar-title">
+          <span>Repository Files</span>
+          <span>main</span>
+        </div>
+        <button class="nav-btn active" id="nav-readme" onclick="selectDoc('readme')">
+          <span>📄 README.md</span>
+          <span class="badge">Entry</span>
+        </button>
+        <button class="nav-btn" id="nav-quickstart" onclick="selectDoc('quickstart')">
+          <span>🚀 quick-start.md</span>
+          <span class="badge">Session 5</span>
+        </button>
+        <button class="nav-btn" id="nav-userguide" onclick="selectDoc('userguide')">
+          <span>📘 user-guide.md</span>
+          <span class="badge">Session 6</span>
+        </button>
+        <button class="nav-btn" onclick="jumpToImage()">
+          <span>🖼️ assets/task-1.png</span>
+          <span class="badge">PNG</span>
+        </button>
+
+        <div class="progress-box">
+          <div style="display:flex;justify-content:space-between;">
+            <span class="muted">Reader Test Progress</span>
+            <strong id="prog-text">0 / 18</strong>
+          </div>
+          <div class="progress-track"><div class="progress-fill" id="prog-bar"></div></div>
+          <div class="muted">Check off each step and result verification as you test.</div>
+        </div>
+      </aside>
+
+      <main class="viewer">
+        <div class="toolbar">
+          <div class="filepath"><span>yueyun-ai-docs / </span><strong id="cur-file">README.md</strong></div>
+          <div style="display:flex;gap:8px;align-items:center;">
+            <div class="segmented">
+              <button id="tab-rendered" class="active" onclick="setMode('rendered')">Preview</button>
+              <button id="tab-raw" onclick="setMode('raw')">Raw .md</button>
+            </div>
+            <button class="btn" id="copy-btn" onclick="copyMd()">Copy .md</button>
+          </div>
+        </div>
+
+        <div id="view-rendered" class="content">
+          <!-- README.md -->
+          <article id="doc-readme">
+            <h2>Yueyun AI Agent (越韵AI翻译智能体)</h2>
+            <p class="muted">
+              Yueyun AI Agent is a web-based multimodal AI assistant designed for Yueju Opera (越剧) video translation and script appreciation. It helps users turn Yueju Opera videos with Chinese lyrics/subtitles into English-subtitled MP4 videos, match authoritative opera translations from a knowledge base, and translate or analyze scripts in multi-turn conversations.
+            </p>
+
+            <h3>Project Overview</h3>
+            <div class="grid-3">
+              <div class="box">
+                <div class="muted" style="font-size:11px;font-weight:600;text-transform:uppercase;">Product</div>
+                <div style="font-weight:600;margin:4px 0;">Yueyun AI Agent</div>
+                <a href="https://yueyuntranslate.ai.studio/" target="_blank" rel="noopener noreferrer" style="font-size:12px;word-break:break-all;">https://yueyuntranslate.ai.studio/</a>
+              </div>
+              <div class="box">
+                <div class="muted" style="font-size:11px;font-weight:600;text-transform:uppercase;">Platform</div>
+                <div style="font-weight:600;margin:4px 0;">Desktop Web Browser</div>
+                <div class="muted" style="font-size:12px;">No account registration or local software installation required.</div>
+              </div>
+              <div class="box">
+                <div class="muted" style="font-size:11px;font-weight:600;text-transform:uppercase;">Intended Reader</div>
+                <div class="muted" style="font-size:12px;margin-top:4px;">Yueju Opera enthusiasts, cultural promoters, and creators generating English-subtitled videos without editing or coding skills.</div>
+              </div>
+            </div>
+
+            <h3>Key Capabilities</h3>
+            <div style="display:grid;gap:10px;">
+              <div class="box">
+                <strong>Video Translation Mode (<code>视频翻译模式</code>)</strong>
+                <div class="muted" style="margin-top:4px;">Import <code>MP4</code>, <code>MOV</code>, <code>WebM</code>, or <code>MKV</code> videos (up to <code>500MB</code>), recognize opera vocals with millisecond timestamp alignment, match entries from <code>戏曲知识库</code> (<code>.xlsx</code>, <code>.xls</code>, <code>.csv</code>), and export subtitled <code>MP4</code> videos.</div>
+              </div>
+              <div class="box">
+                <strong>AI Chat Mode (<code>AI 对话模式</code>)</strong>
+                <div class="muted" style="margin-top:4px;">Discuss Yueju Opera vocal schools, script appreciation, and Chinese-English line translation with multi-turn <code>上下文记忆</code> enabled, local auto-save (<code>本地自动保存</code>), and multimodal file attachments.</div>
+              </div>
+              <div class="box">
+                <strong>Translation Skills &amp; Models (<code>Skill 技能</code> / <code>接入模型</code>)</strong>
+                <div class="muted" style="margin-top:4px;">Apply built-in translation style presets or upload <code>.md</code>/<code>.txt</code> rules across chat and video translation, switch among 7 built-in Google Gemini models (default: <code>Gemini 3.1 Flash Lite</code>), or connect custom OpenAI-compatible APIs (DeepSeek, OpenAI, Qwen).</div>
+              </div>
+            </div>
+
+            <h3>Guides</h3>
+            <div class="grid-2">
+              <button class="guide-card" onclick="selectDoc('quickstart')">
+                <div class="guide-card-title"><span>🚀 Quick start (quick-start.md)</span><span>→</span></div>
+                <div class="muted" style="font-size:12.5px;">Complete your first core task: import a Chinese-subtitled Yueju Opera video and generate an English-subtitled MP4.</div>
+              </button>
+              <button class="guide-card" onclick="selectDoc('userguide')">
+                <div class="guide-card-title"><span>📘 User guide (user-guide.md)</span><span>→</span></div>
+                <div class="muted" style="font-size:12.5px;">Follow two related tasks: translate scripts/files in AI Chat Mode and add authoritative translations to the Opera Knowledge Base.</div>
+              </button>
+            </div>
+
+            <h3>Reference</h3>
+            <div class="box">
+              Reference: <a href="https://docs.github.com/en/get-started/using-github/hello-world" target="_blank" rel="noopener noreferrer">GitHub Hello World tutorial</a>. I placed the product overview and verified prerequisites before the numbered steps in my guides and ended each task with an observable success check.
+            </div>
+          </article>
+
+          <!-- quick-start.md -->
+          <article id="doc-quickstart" class="hidden">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+              <code>Session 5 · Core Task</code>
+              <a href="javascript:void(0)" onclick="selectDoc('readme')" style="font-size:12px;">← Back to README.md</a>
+            </div>
+            <h2>Quick Start: Generate an English-Subtitled Yueju Opera Video</h2>
+            <p class="muted"><strong>Expected Result:</strong> You import a Yueju Opera video, run speech recognition and translation, and download a playable <code>.mp4</code> video with English subtitles.</p>
+
+            <h3>Before you start</h3>
+            <div class="box">
+              <div>• <strong>Browser &amp; Service:</strong> A desktop web browser with an active internet connection (no account sign-in is required; the web app's built-in Gemini backend quota must be active).</div>
+              <div style="margin-top:6px;">• <strong>Source Video:</strong> A local Yueju Opera video file with Chinese lyrics or dialogue (<code>MP4</code>, <code>MOV</code>, <code>WebM</code>, or <code>MKV</code>; maximum file size <code>500MB</code>).</div>
+            </div>
+
+            <h3>Steps</h3>
+            <label class="step-item"><input type="checkbox" class="chk" onchange="syncProg()" /><span><strong>1.</strong> Open <a href="https://yueyuntranslate.ai.studio/" target="_blank" rel="noopener noreferrer">https://yueyuntranslate.ai.studio/</a> in your desktop web browser.</span></label>
+            <label class="step-item"><input type="checkbox" class="chk" onchange="syncProg()" /><span><strong>2.</strong> Click <strong><code>视频翻译模式</code></strong> in the top header and confirm that the <strong><code>导入戏曲 / 视频文件</code></strong> card appears.</span></label>
+            <label class="step-item"><input type="checkbox" class="chk" onchange="syncProg()" /><span><strong>3.</strong> Open the <strong><code>目标翻译语言</code></strong> dropdown menu and select <strong><code>自动检测原声 → 英语 (English)</code></strong> (or keep <strong><code>中英双语互译 (自动识别中/英互译)</code></strong> for bilingual subtitles).</span></label>
+            <label class="step-item"><input type="checkbox" class="chk" onchange="syncProg()" /><span><strong>4.</strong> Click <strong><code>选择视频文件</code></strong> (or drag and drop your file into <strong><code>点击或拖拽视频文件至此处</code></strong>) to load your Yueju Opera video into the workspace.</span></label>
+            <label class="step-item"><input type="checkbox" class="chk" onchange="syncProg()" /><span><strong>5.</strong> Confirm that the workspace displays <strong><code>等待识别与字幕生成</code></strong>, then click <strong><code>开始识别</code></strong> in the top-right toolbar to transcribe the audio track, match the opera knowledge base, and align timestamps. <em>(Tip: If peak traffic occurs, click <code>切换到备选模型重试</code>.)</em></span></label>
+            <label class="step-item"><input type="checkbox" class="chk" onchange="syncProg()" /><span><strong>6.</strong> After subtitle generation finishes, click the MP4 export button to download the subtitled video to your computer. <em class="muted">(Unresolved check: verify the exact export button label once backend Gemini credits are replenished.)</em></span></label>
+
+            <h3>Success check</h3>
+            <div class="box">
+              <label style="display:flex;gap:8px;align-items:flex-start;cursor:pointer;margin-bottom:8px;">
+                <input type="checkbox" class="chk" onchange="syncProg()" style="margin-top:4px;" />
+                <span>Your browser downloads the exported <code>.mp4</code> video file to your computer.</span>
+              </label>
+              <label style="display:flex;gap:8px;align-items:flex-start;cursor:pointer;">
+                <input type="checkbox" class="chk" onchange="syncProg()" style="margin-top:4px;" />
+                <span>Open the <code>.mp4</code> file in a local media player and confirm that the Yueju Opera video plays with synchronized English subtitles visible on screen.</span>
+              </label>
+            </div>
+
+            <div style="margin-top:18px;text-align:right;">
+              <button class="btn" onclick="selectDoc('userguide')">Next: User guide (user-guide.md) →</button>
+            </div>
+          </article>
+
+          <!-- user-guide.md -->
+          <article id="doc-userguide" class="hidden">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+              <code>Session 6 · Extended User Guide</code>
+              <div style="display:flex;gap:12px;font-size:12px;">
+                <a href="javascript:void(0)" onclick="selectDoc('quickstart')">← Quick start</a>
+                <a href="javascript:void(0)" onclick="selectDoc('readme')">README.md</a>
+              </div>
+            </div>
+            <h2>User guide</h2>
+
+            <h3>1. Translate opera lines or uploaded files in AI Chat Mode</h3>
+            <div class="box" style="margin-bottom:12px;">
+              <strong>Before you start</strong>
+              <div class="muted" style="margin-top:4px;">• A desktop web browser with an active internet connection, plus active built-in Gemini quota or your own OpenAI-compatible API key configured via <code>接入模型</code>.</div>
+              <div class="muted">• A Yueju Opera script excerpt in Chinese, or a local file (image, audio, video, PDF, or document) to analyze.</div>
+            </div>
+
+            <label class="step-item"><input type="checkbox" class="chk" onchange="syncProg()" /><span><strong>1.</strong> Open <a href="https://yueyuntranslate.ai.studio/" target="_blank" rel="noopener noreferrer">https://yueyuntranslate.ai.studio/</a> and confirm that <strong><code>AI 对话模式</code></strong> is active in the top header.</span></label>
+            <label class="step-item"><input type="checkbox" class="chk" onchange="syncProg()" /><span><strong>2.</strong> <em>(Optional)</em> Click <strong><code>Skill 技能</code></strong> at the bottom-left of the composer, choose a translation style preset in <strong><code>Skill 技能中心</code></strong> (such as <strong><code>越剧雅韵 · 经典戏曲英译</code></strong>), and click <strong><code>完成</code></strong>.</span></label>
+            <label class="step-item"><input type="checkbox" class="chk" onchange="syncProg()" /><span><strong>3.</strong> Click the paperclip icon (<strong><code>上传任意文件 (图片/视频/音频/PDF/文档/表格/代码)</code></strong>) to attach your file, or drag and drop it into the composer.</span></label>
+
+            <figure id="task1-img">
+              <img src="assets/task-1.png" alt="Upload file button, Skill selector, and message composer in AI Chat Mode" />
+              <figcaption>Verified control screenshot loaded from relative path <code>assets/task-1.png</code></figcaption>
+            </figure>
+
+            <label class="step-item"><input type="checkbox" class="chk" onchange="syncProg()" /><span><strong>4.</strong> Type your request in <strong><code>输入消息，向 AI 提问或探讨... (Enter 发送)</code></strong> (for example, <code>请把越剧唱词“天上掉下个林妹妹”转化为中英双语台词对照</code>), then press <code>Enter</code>.</span></label>
+
+            <div class="box">
+              <strong>Check the result</strong>
+              <label style="display:flex;gap:8px;align-items:flex-start;cursor:pointer;margin-top:8px;">
+                <input type="checkbox" class="chk" onchange="syncProg()" style="margin-top:4px;" />
+                <span>The main chat area displays the Chinese-English bilingual translation below your message.</span>
+              </label>
+              <label style="display:flex;gap:8px;align-items:flex-start;cursor:pointer;margin-top:6px;">
+                <input type="checkbox" class="chk" onchange="syncProg()" style="margin-top:4px;" />
+                <span>Under <strong><code>历史对话</code></strong> in the left sidebar, <strong><code>新对话 1</code></strong> automatically renames to match your prompt and updates the message count (for example, <strong><code>1 条消息</code></strong>).</span>
+              </label>
+            </div>
+
+            <hr />
+
+            <h3>2. Add authoritative translations to the opera knowledge base</h3>
+            <div class="box" style="margin-bottom:12px;">
+              <strong>Before you start</strong>
+              <div class="muted" style="margin-top:4px;">• You have opened <code>https://yueyuntranslate.ai.studio/</code> in a desktop web browser.</div>
+              <div class="muted">• You have one or more Chinese opera lines and their authoritative English translations ready (plain text or <code>.xlsx</code>, <code>.xls</code>, or <code>.csv</code> spreadsheet).</div>
+            </div>
+
+            <label class="step-item"><input type="checkbox" class="chk" onchange="syncProg()" /><span><strong>1.</strong> Click <strong><code>视频翻译模式</code></strong> in the top header.</span></label>
+            <label class="step-item"><input type="checkbox" class="chk" onchange="syncProg()" /><span><strong>2.</strong> On the <strong><code>导入戏曲 / 视频文件</code></strong> card, locate <strong><code>戏曲知识库：已挂载 1 个文件 · 10 条权威台词</code></strong> and click <strong><code>管理</code></strong> to open <strong><code>戏曲与台词知识库管理</code></strong>.</span></label>
+            <label class="step-item"><input type="checkbox" class="chk" onchange="syncProg()" /><span><strong>3.</strong> Add entries: click <strong><code>+ 添加词条</code></strong> on the right, fill in <strong><code>中文原台词</code></strong> and <strong><code>权威英文翻译</code></strong>, and click <strong><code>保存词条</code></strong>; or click <strong><code>上传 Excel 知识库</code></strong> on the left to import your <code>.xlsx</code>, <code>.xls</code>, or <code>.csv</code> file.</span></label>
+            <label class="step-item"><input type="checkbox" class="chk" onchange="syncProg()" /><span><strong>4.</strong> Enter a Chinese lyric from your added entries into <strong><code>实时命中测试沙盒</code></strong> at the bottom-left to test matching, then click <strong><code>完成</code></strong>.</span></label>
+
+            <div class="box">
+              <strong>Check the result</strong>
+              <label style="display:flex;gap:8px;align-items:flex-start;cursor:pointer;margin-top:8px;">
+                <input type="checkbox" class="chk" onchange="syncProg()" style="margin-top:4px;" />
+                <span><strong><code>实时命中测试沙盒</code></strong> displays your matched authoritative English translation, and the <strong><code>戏曲知识库</code></strong> status bar in <strong><code>视频翻译模式</code></strong> updates its total file or entry count.</span>
+              </label>
+            </div>
+          </article>
+        </div>
+
+        <div id="view-raw" class="content hidden">
+          <pre id="raw-box"></pre>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    const MD = {
+      readme: `# Yueyun AI Agent (越韵AI翻译智能体)
+
+Yueyun AI Agent is a web-based multimodal AI assistant designed for Yueju Opera (越剧) video translation and script appreciation. It helps users turn Yueju Opera videos with Chinese lyrics/subtitles into English-subtitled MP4 videos, match authoritative opera translations from a knowledge base, and translate or analyze scripts in multi-turn conversations.
+
+## Project Overview
+
+- **Product**: Yueyun AI Agent ([https://yueyuntranslate.ai.studio/](https://yueyuntranslate.ai.studio/))
+- **Platform**: Desktop web browser (no account registration or local software installation required)
+- **Intended Reader**: Yueju Opera enthusiasts, cultural promoters, and content creators who want to generate English-subtitled Yueju Opera videos or translate opera scripts without professional video-editing or programming skills.
+
+## Key Capabilities
+
+- **Video Translation Mode (\`视频翻译模式\`)**: Import \`MP4\`, \`MOV\`, \`WebM\`, or \`MKV\` videos (up to \`500MB\`), recognize opera vocals with millisecond timestamp alignment, match entries from the built-in or custom **\`戏曲知识库\`** (\`.xlsx\`, \`.xls\`, \`.csv\`), and export subtitled \`MP4\` videos.
+- **AI Chat Mode (\`AI 对话模式\`)**: Discuss Yueju Opera vocal schools, script appreciation, and Chinese-English line translation with multi-turn **\`上下文记忆\`** enabled, local auto-save (**\`本地自动保存\`**), and multimodal file attachments.
+- **Translation Skills & Models**: Apply built-in translation style presets or upload \`.md\`/\`.txt\` rules in **\`Skill 技能\`** (applied across both chat and video translation), switch among built-in Google Gemini models (default: **\`Gemini 3.1 Flash Lite\`**), or connect custom OpenAI-compatible APIs (such as DeepSeek, OpenAI, or Qwen) via **\`接入模型\`**.
+
+## Guides
+
+- [Quick start](quick-start.md)
+- [User guide](user-guide.md)
+
+## Reference
+
+Reference: [GitHub Hello World tutorial](https://docs.github.com/en/get-started/using-github/hello-world). I placed the product overview and verified prerequisites before the numbered steps in my guides and ended each task with an observable success check.`,
+      quickstart: `# Quick Start: Generate an English-Subtitled Yueju Opera Video
+
+- **Product**: Yueyun AI Agent ([https://yueyuntranslate.ai.studio/](https://yueyuntranslate.ai.studio/))
+- **Platform**: Desktop web browser
+- **Intended Reader**: Yueju Opera enthusiasts, cultural promoters, or content creators who want to convert a Chinese-subtitled Yueju Opera video into an English-subtitled video.
+- **Expected Result**: You import a Yueju Opera video, run speech recognition and translation, and download a playable \`.mp4\` video with English subtitles.
+
+## Before you start
+
+- **Browser & Service**: A desktop web browser with an active internet connection (no account sign-in is required; the web app's built-in Gemini backend quota must be active).
+- **Source Video**: A local Yueju Opera video file with Chinese lyrics or dialogue:
+  - **Supported formats**: \`MP4\`, \`MOV\`, \`WebM\`, or \`MKV\`
+  - **Maximum file size**: \`500MB\`
+
+## Steps
+
+1. Open [https://yueyuntranslate.ai.studio/](https://yueyuntranslate.ai.studio/) in your desktop web browser.
+2. Click **\`视频翻译模式\`** in the top header and confirm that the **\`导入戏曲 / 视频文件\`** card appears.
+3. Open the **\`目标翻译语言\`** dropdown menu and select **\`自动检测原声 → 英语 (English)\`** (or keep **\`中英双语互译 (自动识别中/英互译)\`** for bilingual subtitles).
+4. Click **\`选择视频文件\`** (or drag and drop your file into **\`点击或拖拽视频文件至此处\`**) to load your Yueju Opera video into the workspace.
+5. Confirm that the workspace displays **\`等待识别与字幕生成\`**, then click **\`开始识别\`** in the top-right toolbar to transcribe the audio track, match the opera knowledge base, and align timestamps. *(Tip: If the server reports peak traffic, click **\`切换到备选模型重试\`**.)*
+6. After subtitle generation finishes, click the MP4 export button to download the subtitled video to your computer. *(Unresolved check: verify the exact export button label once backend Gemini credits are replenished.)*
+
+## Success check
+
+- Your browser downloads the exported \`.mp4\` video file to your computer.
+- Open the \`.mp4\` file in a local media player and confirm that the Yueju Opera video plays with synchronized English subtitles visible on screen.`,
+      userguide: `# User guide
+
+## Translate opera lines or uploaded files in AI Chat Mode
+
+### Before you start
+
+- A desktop web browser with an active internet connection.
+- Active built-in Gemini service quota, or your own OpenAI-compatible API key (such as DeepSeek or OpenAI) configured via **\`接入模型\`** in the top toolbar.
+- A Yueju Opera script excerpt in Chinese, or a local file (image, audio, video, PDF, or document) to analyze.
+
+### Steps
+
+1. Open [https://yueyuntranslate.ai.studio/](https://yueyuntranslate.ai.studio/) and confirm that **\`AI 对话模式\`** is active in the top header.
+2. *(Optional)* Click **\`Skill 技能\`** at the bottom-left of the composer, choose a translation style preset in **\`Skill 技能中心\`** (such as **\`越剧雅韵 · 经典戏曲英译\`**), and click **\`完成\`**.
+3. Click the paperclip icon (**\`上传任意文件 (图片/视频/音频/PDF/文档/表格/代码)\`**) to attach your file, or drag and drop it into the composer.
+
+![Upload file button, Skill selector, and message composer in AI Chat Mode](assets/task-1.png)
+
+4. Type your request in **\`输入消息，向 AI 提问或探讨... (Enter 发送)\`** (for example, \`请把越剧唱词“天上掉下个林妹妹”转化为中英双语台词对照\`), then press \`Enter\`.
+
+### Check the result
+
+- The main chat area displays the Chinese-English bilingual translation below your message.
+- Under **\`历史对话\`** in the left sidebar, **\`新对话 1\`** automatically renames to match your prompt and updates the message count (for example, **\`1 条消息\`**).
+
+## Add authoritative translations to the opera knowledge base
+
+### Before you start
+
+- You have opened [https://yueyuntranslate.ai.studio/](https://yueyuntranslate.ai.studio/) in a desktop web browser.
+- You have one or more Chinese opera lines and their authoritative English translations ready (either as plain text or in an \`.xlsx\`, \`.xls\`, or \`.csv\` spreadsheet).
+
+### Steps
+
+1. Click **\`视频翻译模式\`** in the top header.
+2. On the **\`导入戏曲 / 视频文件\`** card, locate **\`戏曲知识库：已挂载 1 个文件 · 10 条权威台词\`** and click **\`管理\`** to open **\`戏曲与台词知识库管理\`**.
+3. Add your translation entries using either method:
+   - **Add a single line**: Click **\`+ 添加词条\`** in the right pane, fill in **\`中文原台词\`** and **\`权威英文翻译\`**, and click **\`保存词条\`**.
+   - **Import a spreadsheet**: Click **\`上传 Excel 知识库\`** in the left pane and select your \`.xlsx\`, \`.xls\`, or \`.csv\` file.
+4. Enter a Chinese lyric from your added entries into **\`实时命中测试沙盒\`** (\`输入戏词测试，如：天上掉下个林妹妹\`) at the bottom-left to test matching, then click **\`完成\`**.
+
+### Check the result
+
+- **\`实时命中测试沙盒\`** displays your matched authoritative English translation, and the **\`戏曲知识库\`** status bar in **\`视频翻译模式\`** updates its total file or entry count.`
+    };
+
+    const NAMES = { readme: 'README.md', quickstart: 'quick-start.md', userguide: 'user-guide.md' };
+    let cur = 'readme';
+
+    function selectDoc(key) {
+      cur = key;
+      ['readme', 'quickstart', 'userguide'].forEach(k => {
+        document.getElementById('doc-' + k).classList.toggle('hidden', k !== key);
+        document.getElementById('nav-' + k).classList.toggle('active', k === key);
+      });
+      document.getElementById('cur-file').textContent = NAMES[key];
+      document.getElementById('raw-box').textContent = MD[key];
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function setMode(mode) {
+      document.getElementById('view-rendered').classList.toggle('hidden', mode !== 'rendered');
+      document.getElementById('view-raw').classList.toggle('hidden', mode !== 'raw');
+      document.getElementById('tab-rendered').classList.toggle('active', mode === 'rendered');
+      document.getElementById('tab-raw').classList.toggle('active', mode === 'raw');
+      document.getElementById('raw-box').textContent = MD[cur];
+    }
+
+    function jumpToImage() {
+      setMode('rendered');
+      selectDoc('userguide');
+      setTimeout(() => {
+        const el = document.getElementById('task1-img');
+        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }, 60);
+    }
+
+    function copyMd() {
+      navigator.clipboard.writeText(MD[cur]).then(() => {
+        const b = document.getElementById('copy-btn');
+        b.textContent = 'Copied!';
+        setTimeout(() => { b.textContent = 'Copy .md'; }, 1400);
+      });
+    }
+
+    function syncProg() {
+      const all = document.querySelectorAll('.chk');
+      let done = 0;
+      all.forEach(c => { if (c.checked) done++; });
+      document.getElementById('prog-text').textContent = done + ' / ' + all.length;
+      document.getElementById('prog-bar').style.width = Math.round((done / all.length) * 100) + '%';
+    }
+
+    function toggleTheme() {
+      const root = document.documentElement;
+      root.setAttribute('data-theme', root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+    }
+
+    syncProg();
+  </script>
+</body>
+</html>

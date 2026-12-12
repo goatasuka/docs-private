@@ -25,8 +25,3 @@
 
 - Your browser downloads the exported `.mp4` video file to your computer.
 - Open the `.mp4` file in a local media player and confirm that the Yueju Opera video plays with synchronized English subtitles visible on screen.
-## Success check
-
-- The browser downloads a new `.mp4` video file to your computer.
-- Open the downloaded `.mp4` file in your media player and confirm that the Yueju Opera video plays with synchronized English subtitles visible on screen.
-- 

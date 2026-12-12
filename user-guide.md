@@ -41,4 +41,4 @@
 
 ### Check the result
 
-- **`实时命中测试沙盒`** displays your matched authoritative English translation, and the **`戏曲知识库`** status bar in **`视频翻译模式`** updates its total file or entry count. your next video translation task.
+- **`实时命中测试沙盒`** displays your matched authoritative English translation, and the **`戏曲知识库`** status bar in **`视频翻译模式`** updates its total file or entry count.
