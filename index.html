@@ -270,7 +270,7 @@
               </div>
             </div>
             <p class="muted">
-              Yueyun AI Agent is a web-based multimodal AI assistant designed for Yueju Opera (越剧) video translation and script appreciation. It helps users turn Yueju Opera videos with Chinese lyrics/subtitles into English-subtitled MP4 videos, match authoritative opera translations from a knowledge base, and translate or analyze scripts in multi-turn conversations.
+              Yueyun AI Agent is a web-based multimodal AI assistant designed for Yueju Opera (越剧) video translation, bilingual subtitle generation, and script appreciation. It helps readers turn Yueju Opera videos containing Chinese lyrics or subtitles into English-subtitled MP4 videos, match authoritative translations from a built-in opera knowledge base, and explore opera literature in multi-turn conversations—all directly in a desktop browser without installation or account registration.
             </p>
 
             <h3>Project Overview</h3>
@@ -283,12 +283,15 @@
               <div class="box">
                 <div class="muted" style="font-size:11px;font-weight:600;text-transform:uppercase;">Platform</div>
                 <div style="font-weight:600;margin:4px 0;">Desktop Web Browser</div>
-                <div class="muted" style="font-size:12px;">No account registration or local software installation required.</div>
+                <div class="muted" style="font-size:12px;">Browser-based workflow; conversations and custom API settings are saved locally.</div>
               </div>
               <div class="box">
                 <div class="muted" style="font-size:11px;font-weight:600;text-transform:uppercase;">Intended Reader</div>
-                <div class="muted" style="font-size:12px;margin-top:4px;">Yueju Opera enthusiasts, cultural promoters, and creators generating English-subtitled videos without editing or coding skills.</div>
+                <div class="muted" style="font-size:12px;margin-top:4px;">Yueju Opera enthusiasts, cultural promoters, researchers, and creators generating English-subtitled videos without editing or coding skills.</div>
               </div>
+            </div>
+            <div class="box" style="margin-top:10px;">
+              <strong>Core Outcome:</strong> Import a Chinese-subtitled Yueju Opera video (<code>MP4</code>, <code>MOV</code>, <code>WebM</code>, or <code>MKV</code>, up to <code>500MB</code>) and export a playable <code>.mp4</code> video with English or Chinese-English bilingual subtitles.
             </div>
 
             <h3>Interface Preview</h3>
@@ -306,29 +309,73 @@
             <h3>Key Capabilities</h3>
             <div style="display:grid;gap:10px;">
               <div class="box">
-                <strong>Video Translation Mode (<code>视频翻译模式</code>)</strong>
-                <div class="muted" style="margin-top:4px;">Import <code>MP4</code>, <code>MOV</code>, <code>WebM</code>, or <code>MKV</code> videos (up to <code>500MB</code>), recognize opera vocals with millisecond timestamp alignment, match entries from <code>戏曲知识库</code> (<code>.xlsx</code>, <code>.xls</code>, <code>.csv</code>), and export subtitled <code>MP4</code> videos.</div>
+                <strong>1. Video Translation Mode (<code>视频翻译模式</code>)</strong>
+                <div class="muted" style="margin-top:6px;">• <strong>Video Input &amp; Language Options:</strong> Accepts <code>MP4</code>, <code>MOV</code>, <code>WebM</code>, and <code>MKV</code> files (max <code>500MB</code>). Supports <code>中英双语互译 (自动识别中/英互译)</code> (default) plus English, Simplified Chinese, Japanese, and Korean targets.</div>
+                <div class="muted" style="margin-top:4px;">• <strong>Audio Recognition &amp; Alignment:</strong> Performs <code>智能识别戏词唱腔</code>, millisecond timestamp alignment (<code>毫秒级时间轴对齐</code>), and <code>完整双语 MP4 导出</code>.</div>
+                <div class="muted" style="margin-top:4px;">• <strong>Opera Knowledge Base (<code>戏曲知识库</code>):</strong> Pre-loaded with <code>《红楼梦·天上掉下个林妹妹》经典译本.xlsx</code> (10 entries by Yang Xianyi &amp; Gladys Yang); supports inline editing, <code>.xlsx</code>/<code>.xls</code>/<code>.csv</code> import, table export, and <code>实时命中测试沙盒</code>.</div>
               </div>
               <div class="box">
-                <strong>AI Chat Mode (<code>AI 对话模式</code>)</strong>
-                <div class="muted" style="margin-top:4px;">Discuss Yueju Opera vocal schools, script appreciation, and Chinese-English line translation with multi-turn <code>上下文记忆</code> enabled, local auto-save (<code>本地自动保存</code>), and multimodal file attachments.</div>
+                <strong>2. AI Chat Mode (<code>AI 对话模式</code>)</strong>
+                <div class="muted" style="margin-top:6px;">• <strong>Opera Knowledge &amp; Script Translation:</strong> Built-in quick prompts for vocal schools, classic aria appreciation, bilingual dialogue conversion, and AI film adaptation.</div>
+                <div class="muted" style="margin-top:4px;">• <strong>Multimodal Attachments &amp; Memory:</strong> Upload, drag and drop, or paste images, audio, video, PDFs, documents, spreadsheets, or code with <code>上下文记忆</code> and <code>本地自动保存</code> under <code>历史对话</code>.</div>
               </div>
               <div class="box">
-                <strong>Translation Skills &amp; Models (<code>Skill 技能</code> / <code>接入模型</code>)</strong>
-                <div class="muted" style="margin-top:4px;">Apply built-in translation style presets or upload <code>.md</code>/<code>.txt</code> rules across chat and video translation, switch among 7 built-in Google Gemini models (default: <code>Gemini 3.1 Flash Lite</code>), or connect custom OpenAI-compatible APIs (DeepSeek, OpenAI, Qwen).</div>
+                <strong>3. Models &amp; Translation Skills</strong>
+                <div class="muted" style="margin-top:6px;">• <strong>Built-in Gemini Models:</strong> 7 models available (<code>Gemini 3.1 Flash Lite</code> default, plus <code>3.1 Flash</code>, <code>3.5 Flash-Lite</code>, <code>3.5 Flash</code>, <code>3.6 Flash</code>, <code>3.7 Flash</code>, <code>3.8 Flash</code>).</div>
+                <div class="muted" style="margin-top:4px;">• <strong>External OpenAI-Compatible APIs (<code>接入模型</code>):</strong> Quick-fill presets for DeepSeek (<code>deepseek-chat</code>, <code>deepseek-reasoner</code>), OpenAI (<code>gpt-4o</code>, <code>gpt-4o-mini</code>), and Qwen (<code>qwen-plus</code>), saved locally in the browser.</div>
+                <div class="muted" style="margin-top:4px;">• <strong>Translation Style Presets (<code>Skill 技能中心</code>):</strong> Single-select <code>.md</code>/<code>.txt</code> rules across chat and video translation, including 4 official presets: <code>越剧雅韵 · 经典戏曲英译</code>, <code>通俗自然 · 国际大众现代译本</code>, <code>戏曲学术 · 忠实直译与行当注解</code>, and <code>出海社媒 · TikTok/Shorts精炼字幕</code>.</div>
               </div>
+            </div>
+
+            <h3>Repository Structure</h3>
+            <div class="box" style="padding:0;overflow-x:auto;">
+              <table style="width:100%;border-collapse:collapse;font-size:12.5px;text-align:left;">
+                <thead>
+                  <tr style="border-bottom:1px solid var(--border);background:var(--sidebar);">
+                    <th style="padding:9px 12px;">File / Folder</th>
+                    <th style="padding:9px 12px;">Purpose</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr style="border-bottom:1px solid var(--border);">
+                    <td style="padding:8px 12px;"><code>README.md</code></td>
+                    <td style="padding:8px 12px;" class="muted">Project introduction, feature overview, and documentation navigation</td>
+                  </tr>
+                  <tr style="border-bottom:1px solid var(--border);">
+                    <td style="padding:8px 12px;"><a href="javascript:void(0)" onclick="selectDoc('quickstart')"><code>quick-start.md</code></a></td>
+                    <td style="padding:8px 12px;" class="muted">First complete task: generate an English-subtitled Yueju Opera MP4 video</td>
+                  </tr>
+                  <tr style="border-bottom:1px solid var(--border);">
+                    <td style="padding:8px 12px;"><a href="javascript:void(0)" onclick="selectDoc('userguide')"><code>user-guide.md</code></a></td>
+                    <td style="padding:8px 12px;" class="muted">Two extended tasks: AI Chat bilingual translation and Opera Knowledge Base management</td>
+                  </tr>
+                  <tr style="border-bottom:1px solid var(--border);">
+                    <td style="padding:8px 12px;"><code>index.html</code></td>
+                    <td style="padding:8px 12px;" class="muted">Interactive Docs-as-Code web portal for browsing all guides and screenshots</td>
+                  </tr>
+                  <tr>
+                    <td style="padding:8px 12px;"><a href="javascript:void(0)" onclick="jumpToTarget('readme','preview-grid')"><code>assets/</code></a></td>
+                    <td style="padding:8px 12px;" class="muted">Verified UI screenshots and banner graphics referenced by the guides</td>
+                  </tr>
+                </tbody>
+              </table>
             </div>
 
             <h3>Guides</h3>
             <div class="grid-2">
               <button class="guide-card" onclick="selectDoc('quickstart')">
                 <div class="guide-card-title"><span>🚀 Quick start (quick-start.md)</span><span>→</span></div>
-                <div class="muted" style="font-size:12.5px;">Complete your first core task: import a Chinese-subtitled Yueju Opera video and generate an English-subtitled MP4.</div>
+                <div class="muted" style="font-size:12.5px;">Import a Chinese-subtitled Yueju Opera video and produce an English-subtitled MP4.</div>
               </button>
               <button class="guide-card" onclick="selectDoc('userguide')">
                 <div class="guide-card-title"><span>📘 User guide (user-guide.md)</span><span>→</span></div>
-                <div class="muted" style="font-size:12.5px;">Follow two related tasks: translate scripts/files in AI Chat Mode and add authoritative translations to the Opera Knowledge Base.</div>
+                <div class="muted" style="font-size:12.5px;">Translate opera lines or uploaded files in AI Chat Mode and manage authoritative translations in the Opera Knowledge Base.</div>
               </button>
+            </div>
+
+            <h3>Service &amp; Testing Notes</h3>
+            <div class="box">
+              <strong>Backend Quota Notice:</strong> No user login is required to open the interface, as built-in Gemini requests run through the web app's backend. If the backend prepayment quota is temporarily exhausted, <code>AI 对话模式</code> can still be used by connecting your own API key via <code>接入模型</code>.
             </div>
 
             <h3>Reference</h3>
@@ -470,13 +517,14 @@
 
 ![Yueyun AI Agent — Yueju Opera Multimodal Translation Banner](assets/hero-banner.png)
 
-Yueyun AI Agent is a web-based multimodal AI assistant designed for Yueju Opera (越剧) video translation and script appreciation. It helps users turn Yueju Opera videos with Chinese lyrics/subtitles into English-subtitled MP4 videos, match authoritative opera translations from a knowledge base, and translate or analyze scripts in multi-turn conversations.
+Yueyun AI Agent is a web-based multimodal AI assistant designed for Yueju Opera (越剧) video translation, bilingual subtitle generation, and script appreciation. It helps readers turn Yueju Opera videos containing Chinese lyrics or subtitles into English-subtitled MP4 videos, match authoritative translations from a built-in opera knowledge base, and explore opera literature in multi-turn conversations—all directly in a desktop browser without installation or account registration.
 
 ## Project Overview
 
 - **Product**: Yueyun AI Agent ([https://yueyuntranslate.ai.studio/](https://yueyuntranslate.ai.studio/))
-- **Platform**: Desktop web browser (no account registration or local software installation required)
-- **Intended Reader**: Yueju Opera enthusiasts, cultural promoters, and content creators who want to generate English-subtitled Yueju Opera videos or translate opera scripts without professional video-editing or programming skills.
+- **Platform**: Desktop web browser (browser-based workflow; conversations and custom API settings are saved locally)
+- **Intended Reader**: Yueju Opera enthusiasts, cultural promoters, researchers, and content creators who want to generate English-subtitled Yueju Opera videos or translate opera scripts without professional video-editing or programming skills
+- **Core Outcome**: Import a Chinese-subtitled Yueju Opera video (\`MP4\`, \`MOV\`, \`WebM\`, or \`MKV\`, up to \`500MB\`) and export a playable \`.mp4\` video with English or Chinese-English bilingual subtitles
 
 ## Interface Preview
 
@@ -486,14 +534,38 @@ Yueyun AI Agent is a web-based multimodal AI assistant designed for Yueju Opera 
 
 ## Key Capabilities
 
-- **Video Translation Mode (\`视频翻译模式\`)**: Import \`MP4\`, \`MOV\`, \`WebM\`, or \`MKV\` videos (up to \`500MB\`), recognize opera vocals with millisecond timestamp alignment, match entries from the built-in or custom **\`戏曲知识库\`** (\`.xlsx\`, \`.xls\`, \`.csv\`), and export subtitled \`MP4\` videos.
-- **AI Chat Mode (\`AI 对话模式\`)**: Discuss Yueju Opera vocal schools, script appreciation, and Chinese-English line translation with multi-turn **\`上下文记忆\`** enabled, local auto-save (**\`本地自动保存\`**), and multimodal file attachments.
-- **Translation Skills & Models**: Apply built-in translation style presets or upload \`.md\`/\`.txt\` rules in **\`Skill 技能\`** (applied across both chat and video translation), switch among built-in Google Gemini models (default: **\`Gemini 3.1 Flash Lite\`**), or connect custom OpenAI-compatible APIs (such as DeepSeek, OpenAI, or Qwen) via **\`接入模型\`**.
+### 1. Video Translation Mode (\`视频翻译模式\`)
+- **Video Input & Language Options**: Accepts \`MP4\`, \`MOV\`, \`WebM\`, and \`MKV\` files (max \`500MB\`). Supports \`中英双语互译 (自动识别中/英互译)\` (default) as well as translating detected audio into English, Simplified Chinese, Japanese, or Korean.
+- **Opera Audio Recognition & Alignment**: Performs multimodal speech/lyric recognition (\`智能识别戏词唱腔\`), millisecond timestamp alignment (\`毫秒级时间轴对齐\`), and MP4 export (\`完整双语 MP4 导出\`).
+- **Opera Knowledge Base (\`戏曲知识库\`)**: Pre-loaded with \`《红楼梦·天上掉下个林妹妹》经典译本.xlsx\` (10 authoritative bilingual entries by Yang Xianyi & Gladys Yang). Users can add individual entries, import \`.xlsx\` / \`.xls\` / \`.csv\` tables, export data, and verify matches in **\`实时命中测试沙盒\`**.
+
+### 2. AI Chat Mode (\`AI 对话模式\`)
+- **Opera Knowledge & Script Translation**: Built-in quick prompts for vocal schools, classic aria appreciation, bilingual dialogue conversion, and AI film adaptation.
+- **Multimodal Attachments & Context Memory**: Upload, drag and drop, or paste images, audio, video, PDFs, documents, spreadsheets, or code, with **\`上下文记忆\`** and **\`本地自动保存\`** under **\`历史对话\`**.
+
+### 3. Models & Translation Skills
+- **Built-in Gemini Models**: 7 models available (\`Gemini 3.1 Flash Lite\` default, plus \`3.1 Flash\`, \`3.5 Flash-Lite\`, \`3.5 Flash\`, \`3.6 Flash\`, \`3.7 Flash\`, and \`3.8 Flash\`).
+- **External OpenAI-Compatible Models (\`接入模型\`)**: Quick-fill presets for DeepSeek (\`deepseek-chat\`, \`deepseek-reasoner\`), OpenAI (\`gpt-4o\`, \`gpt-4o-mini\`), and Qwen (\`qwen-plus\`), stored locally in the browser.
+- **Translation Style Presets (\`Skill 技能中心\`)**: Single-select \`.md\`/\`.txt\` rules applied across both chat and video translation, including 4 official presets: \`越剧雅韵 · 经典戏曲英译\`, \`通俗自然 · 国际大众现代译本\`, \`戏曲学术 · 忠实直译与行当注解\`, and \`出海社媒 · TikTok/Shorts精炼字幕\`.
+
+## Repository Structure
+
+| File / Folder | Purpose |
+| --- | --- |
+| [README.md](README.md) | Project introduction, feature overview, and documentation navigation |
+| [quick-start.md](quick-start.md) | First complete task: generate an English-subtitled Yueju Opera MP4 video |
+| [user-guide.md](user-guide.md) | Two extended tasks: AI Chat bilingual translation and Opera Knowledge Base management |
+| [index.html](index.html) | Interactive Docs-as-Code web portal for browsing all guides and screenshots |
+| [assets/](assets/README.md) | Verified UI screenshots and banner graphics referenced by the guides |
 
 ## Guides
 
-- [Quick start](quick-start.md)
-- [User guide](user-guide.md)
+- [Quick start](quick-start.md) — Import a Chinese-subtitled Yueju Opera video and produce an English-subtitled MP4.
+- [User guide](user-guide.md) — Translate opera lines or uploaded files in AI Chat Mode and manage authoritative translations in the Opera Knowledge Base.
+
+## Service & Testing Notes
+
+- **Backend Quota Notice**: No user login is required to open the interface, as built-in Gemini requests run through the web app's backend. If the backend prepayment quota is temporarily exhausted, **\`AI 对话模式\`** can still be used by connecting your own API key via **\`接入模型\`**.
 
 ## Reference
 
