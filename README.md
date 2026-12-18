@@ -1,13 +1,20 @@
 # Yueyun AI Agent (越韵AI翻译智能体)
 
+![Yueyun AI Agent — Yueju Opera Multimodal Translation Banner](assets/hero-banner.png)
+
 Yueyun AI Agent is a web-based multimodal AI assistant designed for Yueju Opera (越剧) video translation and script appreciation. It helps users turn Yueju Opera videos with Chinese lyrics/subtitles into English-subtitled MP4 videos, match authoritative opera translations from a knowledge base, and translate or analyze scripts in multi-turn conversations.
 
 ## Project Overview
--UI Website：https://goatasuka.github.io/docs-private/
 
 - **Product**: Yueyun AI Agent ([https://yueyuntranslate.ai.studio/](https://yueyuntranslate.ai.studio/))
 - **Platform**: Desktop web browser (no account registration or local software installation required)
 - **Intended Reader**: Yueju Opera enthusiasts, cultural promoters, and content creators who want to generate English-subtitled Yueju Opera videos or translate opera scripts without professional video-editing or programming skills.
+
+## Interface Preview
+
+| Video Translation Mode (`视频翻译模式`) | AI Chat Mode (`AI 对话模式`) |
+| --- | --- |
+| ![Video Translation Mode import card](assets/video-upload.png) | ![AI Chat Mode workspace overview](assets/ai-chat-overview.png) |
 
 ## Key Capabilities
 

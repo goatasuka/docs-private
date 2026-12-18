@@ -18,6 +18,9 @@
 2. Click **`视频翻译模式`** in the top header and confirm that the **`导入戏曲 / 视频文件`** card appears.
 3. Open the **`目标翻译语言`** dropdown menu and select **`自动检测原声 → 英语 (English)`** (or keep **`中英双语互译 (自动识别中/英互译)`** for bilingual subtitles).
 4. Click **`选择视频文件`** (or drag and drop your file into **`点击或拖拽视频文件至此处`**) to load your Yueju Opera video into the workspace.
+
+![Video Translation Mode target language dropdown and file upload dropzone](assets/video-upload.png)
+
 5. Confirm that the workspace displays **`等待识别与字幕生成`**, then click **`开始识别`** in the top-right toolbar to transcribe the audio track, match the opera knowledge base, and align timestamps. *(Tip: If the server reports peak traffic, click **`切换到备选模型重试`**.)*
 6. After subtitle generation finishes, click the MP4 export button to download the subtitled video to your computer. *(Unresolved check: verify the exact export button label once backend Gemini credits are replenished.)*
 

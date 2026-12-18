@@ -34,6 +34,9 @@
 
 1. Click **`视频翻译模式`** in the top header.
 2. On the **`导入戏曲 / 视频文件`** card, locate **`戏曲知识库：已挂载 1 个文件 · 10 条权威台词`** and click **`管理`** to open **`戏曲与台词知识库管理`**.
+
+![Opera Knowledge Base status bar and 管理 button in Video Translation Mode](assets/knowledge-base.png)
+
 3. Add your translation entries using either method:
    - **Add a single line**: Click **`+ 添加词条`** in the right pane, fill in **`中文原台词`** and **`权威英文翻译`**, and click **`保存词条`**.
    - **Import a spreadsheet**: Click **`上传 Excel 知识库`** in the left pane and select your `.xlsx`, `.xls`, or `.csv` file.

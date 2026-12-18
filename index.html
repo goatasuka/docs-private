@@ -145,6 +145,33 @@
       font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
     }
     hr { border: 0; border-top: 1px solid var(--border); margin: 26px 0; }
+    .hero-wrap {
+      border-radius: 12px; overflow: hidden; border: 1px solid var(--border); margin: 12px 0 18px;
+      position: relative; background: #0f1326;
+    }
+    .hero-wrap img { width: 100%; max-height: 260px; object-fit: cover; display: block; cursor: zoom-in; }
+    .hero-caption {
+      position: absolute; left: 14px; bottom: 12px; right: 14px;
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px;
+      pointer-events: none;
+    }
+    .hero-pill {
+      background: rgba(11, 14, 26, 0.78); backdrop-filter: blur(6px);
+      color: #f1f5f9; border: 1px solid rgba(255,255,255,0.16);
+      padding: 4px 10px; border-radius: 999px; font-size: 11.5px;
+    }
+    .zoomable { cursor: zoom-in; transition: transform 0.15s ease; }
+    .zoomable:hover { opacity: 0.96; }
+    .lightbox {
+      position: fixed; inset: 0; z-index: 999; background: rgba(6, 8, 18, 0.86);
+      backdrop-filter: blur(4px); display: flex; flex-direction: column;
+      align-items: center; justify-content: center; padding: 20px; gap: 10px;
+    }
+    .lightbox img {
+      max-width: 94vw; max-height: 82vh; border-radius: 10px; border: 1px solid rgba(255,255,255,0.2);
+      box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+    }
+    .lightbox-cap { color: #e2e8f0; font-size: 13px; text-align: center; }
   </style>
 </head>
 <body>
@@ -183,9 +210,30 @@
           <span>📘 user-guide.md</span>
           <span class="badge">Session 6</span>
         </button>
-        <button class="nav-btn" onclick="jumpToImage()">
-          <span>🖼️ assets/task-1.png</span>
-          <span class="badge">PNG</span>
+
+        <div class="sidebar-title" style="margin-top:14px;">
+          <span>assets/</span>
+          <span>5 PNG</span>
+        </div>
+        <button class="nav-btn" onclick="jumpToTarget('readme', 'hero-img')">
+          <span>🎨 hero-banner.png</span>
+          <span class="badge">Banner</span>
+        </button>
+        <button class="nav-btn" onclick="jumpToTarget('quickstart', 'qs-upload-img')">
+          <span>🎬 video-upload.png</span>
+          <span class="badge">UI</span>
+        </button>
+        <button class="nav-btn" onclick="jumpToTarget('readme', 'preview-grid')">
+          <span>💬 ai-chat-overview.png</span>
+          <span class="badge">UI</span>
+        </button>
+        <button class="nav-btn" onclick="jumpToTarget('userguide', 'task1-img')">
+          <span>🖼️ task-1.png</span>
+          <span class="badge">Control</span>
+        </button>
+        <button class="nav-btn" onclick="jumpToTarget('userguide', 'kb-img')">
+          <span>📚 knowledge-base.png</span>
+          <span class="badge">UI</span>
         </button>
 
         <div class="progress-box">
@@ -214,6 +262,13 @@
           <!-- README.md -->
           <article id="doc-readme">
             <h2>Yueyun AI Agent (越韵AI翻译智能体)</h2>
+            <div class="hero-wrap" id="hero-img">
+              <img src="assets/hero-banner.png" alt="Yueyun AI Agent — Yueju Opera Multimodal Translation Banner" onclick="openLightbox(this)" />
+              <div class="hero-caption">
+                <span class="hero-pill">🎭 Yueju Opera × Multimodal AI Translation</span>
+                <span class="hero-pill">Click any image to zoom</span>
+              </div>
+            </div>
             <p class="muted">
               Yueyun AI Agent is a web-based multimodal AI assistant designed for Yueju Opera (越剧) video translation and script appreciation. It helps users turn Yueju Opera videos with Chinese lyrics/subtitles into English-subtitled MP4 videos, match authoritative opera translations from a knowledge base, and translate or analyze scripts in multi-turn conversations.
             </p>
@@ -234,6 +289,18 @@
                 <div class="muted" style="font-size:11px;font-weight:600;text-transform:uppercase;">Intended Reader</div>
                 <div class="muted" style="font-size:12px;margin-top:4px;">Yueju Opera enthusiasts, cultural promoters, and creators generating English-subtitled videos without editing or coding skills.</div>
               </div>
+            </div>
+
+            <h3>Interface Preview</h3>
+            <div class="grid-2" id="preview-grid">
+              <figure style="margin:0;">
+                <img class="zoomable" src="assets/video-upload.png" alt="Video Translation Mode import card (视频翻译模式)" onclick="openLightbox(this)" />
+                <figcaption><strong>Video Translation Mode (<code>视频翻译模式</code>)</strong> — <code>assets/video-upload.png</code></figcaption>
+              </figure>
+              <figure style="margin:0;">
+                <img class="zoomable" src="assets/ai-chat-overview.png" alt="AI Chat Mode workspace overview (AI 对话模式)" onclick="openLightbox(this)" />
+                <figcaption><strong>AI Chat Mode (<code>AI 对话模式</code>)</strong> — <code>assets/ai-chat-overview.png</code></figcaption>
+              </figure>
             </div>
 
             <h3>Key Capabilities</h3>
@@ -290,6 +357,10 @@
             <label class="step-item"><input type="checkbox" class="chk" onchange="syncProg()" /><span><strong>2.</strong> Click <strong><code>视频翻译模式</code></strong> in the top header and confirm that the <strong><code>导入戏曲 / 视频文件</code></strong> card appears.</span></label>
             <label class="step-item"><input type="checkbox" class="chk" onchange="syncProg()" /><span><strong>3.</strong> Open the <strong><code>目标翻译语言</code></strong> dropdown menu and select <strong><code>自动检测原声 → 英语 (English)</code></strong> (or keep <strong><code>中英双语互译 (自动识别中/英互译)</code></strong> for bilingual subtitles).</span></label>
             <label class="step-item"><input type="checkbox" class="chk" onchange="syncProg()" /><span><strong>4.</strong> Click <strong><code>选择视频文件</code></strong> (or drag and drop your file into <strong><code>点击或拖拽视频文件至此处</code></strong>) to load your Yueju Opera video into the workspace.</span></label>
+            <figure id="qs-upload-img">
+              <img class="zoomable" src="assets/video-upload.png" alt="Video Translation Mode target language dropdown and file upload dropzone" onclick="openLightbox(this)" />
+              <figcaption>Verified UI controls: language selector and upload dropzone (<code>assets/video-upload.png</code>)</figcaption>
+            </figure>
             <label class="step-item"><input type="checkbox" class="chk" onchange="syncProg()" /><span><strong>5.</strong> Confirm that the workspace displays <strong><code>等待识别与字幕生成</code></strong>, then click <strong><code>开始识别</code></strong> in the top-right toolbar to transcribe the audio track, match the opera knowledge base, and align timestamps. <em>(Tip: If peak traffic occurs, click <code>切换到备选模型重试</code>.)</em></span></label>
             <label class="step-item"><input type="checkbox" class="chk" onchange="syncProg()" /><span><strong>6.</strong> After subtitle generation finishes, click the MP4 export button to download the subtitled video to your computer. <em class="muted">(Unresolved check: verify the exact export button label once backend Gemini credits are replenished.)</em></span></label>
 
@@ -333,7 +404,7 @@
             <label class="step-item"><input type="checkbox" class="chk" onchange="syncProg()" /><span><strong>3.</strong> Click the paperclip icon (<strong><code>上传任意文件 (图片/视频/音频/PDF/文档/表格/代码)</code></strong>) to attach your file, or drag and drop it into the composer.</span></label>
 
             <figure id="task1-img">
-              <img src="assets/task-1.png" alt="Upload file button, Skill selector, and message composer in AI Chat Mode" />
+              <img class="zoomable" src="assets/task-1.png" alt="Upload file button, Skill selector, and message composer in AI Chat Mode" onclick="openLightbox(this)" />
               <figcaption>Verified control screenshot loaded from relative path <code>assets/task-1.png</code></figcaption>
             </figure>
 
@@ -362,6 +433,10 @@
 
             <label class="step-item"><input type="checkbox" class="chk" onchange="syncProg()" /><span><strong>1.</strong> Click <strong><code>视频翻译模式</code></strong> in the top header.</span></label>
             <label class="step-item"><input type="checkbox" class="chk" onchange="syncProg()" /><span><strong>2.</strong> On the <strong><code>导入戏曲 / 视频文件</code></strong> card, locate <strong><code>戏曲知识库：已挂载 1 个文件 · 10 条权威台词</code></strong> and click <strong><code>管理</code></strong> to open <strong><code>戏曲与台词知识库管理</code></strong>.</span></label>
+            <figure id="kb-img">
+              <img class="zoomable" src="assets/knowledge-base.png" alt="Opera Knowledge Base status bar and 管理 button in Video Translation Mode" onclick="openLightbox(this)" />
+              <figcaption>Opera Knowledge Base status bar and <code>管理</code> action (<code>assets/knowledge-base.png</code>)</figcaption>
+            </figure>
             <label class="step-item"><input type="checkbox" class="chk" onchange="syncProg()" /><span><strong>3.</strong> Add entries: click <strong><code>+ 添加词条</code></strong> on the right, fill in <strong><code>中文原台词</code></strong> and <strong><code>权威英文翻译</code></strong>, and click <strong><code>保存词条</code></strong>; or click <strong><code>上传 Excel 知识库</code></strong> on the left to import your <code>.xlsx</code>, <code>.xls</code>, or <code>.csv</code> file.</span></label>
             <label class="step-item"><input type="checkbox" class="chk" onchange="syncProg()" /><span><strong>4.</strong> Enter a Chinese lyric from your added entries into <strong><code>实时命中测试沙盒</code></strong> at the bottom-left to test matching, then click <strong><code>完成</code></strong>.</span></label>
 
@@ -382,9 +457,18 @@
     </div>
   </div>
 
+  <!-- Lightbox Modal -->
+  <div id="lightbox" class="lightbox hidden" onclick="closeLightbox()">
+    <img id="lightbox-img" src="" alt="" />
+    <div id="lightbox-cap" class="lightbox-cap"></div>
+    <button class="btn" onclick="closeLightbox()">Close Preview (Esc)</button>
+  </div>
+
   <script>
     const MD = {
       readme: `# Yueyun AI Agent (越韵AI翻译智能体)
+
+![Yueyun AI Agent — Yueju Opera Multimodal Translation Banner](assets/hero-banner.png)
 
 Yueyun AI Agent is a web-based multimodal AI assistant designed for Yueju Opera (越剧) video translation and script appreciation. It helps users turn Yueju Opera videos with Chinese lyrics/subtitles into English-subtitled MP4 videos, match authoritative opera translations from a knowledge base, and translate or analyze scripts in multi-turn conversations.
 
@@ -393,6 +477,12 @@ Yueyun AI Agent is a web-based multimodal AI assistant designed for Yueju Opera 
 - **Product**: Yueyun AI Agent ([https://yueyuntranslate.ai.studio/](https://yueyuntranslate.ai.studio/))
 - **Platform**: Desktop web browser (no account registration or local software installation required)
 - **Intended Reader**: Yueju Opera enthusiasts, cultural promoters, and content creators who want to generate English-subtitled Yueju Opera videos or translate opera scripts without professional video-editing or programming skills.
+
+## Interface Preview
+
+| Video Translation Mode (\`视频翻译模式\`) | AI Chat Mode (\`AI 对话模式\`) |
+| --- | --- |
+| ![Video Translation Mode import card](assets/video-upload.png) | ![AI Chat Mode workspace overview](assets/ai-chat-overview.png) |
 
 ## Key Capabilities
 
@@ -428,6 +518,9 @@ Reference: [GitHub Hello World tutorial](https://docs.github.com/en/get-started/
 2. Click **\`视频翻译模式\`** in the top header and confirm that the **\`导入戏曲 / 视频文件\`** card appears.
 3. Open the **\`目标翻译语言\`** dropdown menu and select **\`自动检测原声 → 英语 (English)\`** (or keep **\`中英双语互译 (自动识别中/英互译)\`** for bilingual subtitles).
 4. Click **\`选择视频文件\`** (or drag and drop your file into **\`点击或拖拽视频文件至此处\`**) to load your Yueju Opera video into the workspace.
+
+![Video Translation Mode target language dropdown and file upload dropzone](assets/video-upload.png)
+
 5. Confirm that the workspace displays **\`等待识别与字幕生成\`**, then click **\`开始识别\`** in the top-right toolbar to transcribe the audio track, match the opera knowledge base, and align timestamps. *(Tip: If the server reports peak traffic, click **\`切换到备选模型重试\`**.)*
 6. After subtitle generation finishes, click the MP4 export button to download the subtitled video to your computer. *(Unresolved check: verify the exact export button label once backend Gemini credits are replenished.)*
 
@@ -471,6 +564,9 @@ Reference: [GitHub Hello World tutorial](https://docs.github.com/en/get-started/
 
 1. Click **\`视频翻译模式\`** in the top header.
 2. On the **\`导入戏曲 / 视频文件\`** card, locate **\`戏曲知识库：已挂载 1 个文件 · 10 条权威台词\`** and click **\`管理\`** to open **\`戏曲与台词知识库管理\`**.
+
+![Opera Knowledge Base status bar and 管理 button in Video Translation Mode](assets/knowledge-base.png)
+
 3. Add your translation entries using either method:
    - **Add a single line**: Click **\`+ 添加词条\`** in the right pane, fill in **\`中文原台词\`** and **\`权威英文翻译\`**, and click **\`保存词条\`**.
    - **Import a spreadsheet**: Click **\`上传 Excel 知识库\`** in the left pane and select your \`.xlsx\`, \`.xls\`, or \`.csv\` file.
@@ -503,14 +599,28 @@ Reference: [GitHub Hello World tutorial](https://docs.github.com/en/get-started/
       document.getElementById('raw-box').textContent = MD[cur];
     }
 
-    function jumpToImage() {
+    function jumpToTarget(docKey, elId) {
       setMode('rendered');
-      selectDoc('userguide');
+      selectDoc(docKey);
       setTimeout(() => {
-        const el = document.getElementById('task1-img');
+        const el = document.getElementById(elId);
         if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
       }, 60);
     }
+
+    function openLightbox(img) {
+      document.getElementById('lightbox-img').src = img.src;
+      document.getElementById('lightbox-cap').textContent = img.alt;
+      document.getElementById('lightbox').classList.remove('hidden');
+    }
+
+    function closeLightbox() {
+      document.getElementById('lightbox').classList.add('hidden');
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeLightbox();
+    });
 
     function copyMd() {
       navigator.clipboard.writeText(MD[cur]).then(() => {
@@ -533,7 +643,22 @@ Reference: [GitHub Hello World tutorial](https://docs.github.com/en/get-started/
       root.setAttribute('data-theme', root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
     }
 
-    syncProg();
+    (function initFromUrl() {
+      const params = new URLSearchParams(window.location.search);
+      const theme = params.get('theme');
+      if (theme === 'light' || theme === 'dark') {
+        document.documentElement.setAttribute('data-theme', theme);
+      }
+      const doc = params.get('doc');
+      if (doc && NAMES[doc]) {
+        selectDoc(doc);
+      }
+      const mode = params.get('mode');
+      if (mode === 'raw' || mode === 'rendered') {
+        setMode(mode);
+      }
+      syncProg();
+    })();
   </script>
 </body>
 </html>
