@@ -4,7 +4,7 @@ Common questions and verified troubleshooting notes for using **Yueyun AI Agent*
 
 ## 1. Do I need an account or local installation to use Yueyun AI Agent?
 
-No. You can open [https://yueyuntranslate.ai.studio/](https://yueyuntranslate.ai.studio/) directly in a desktop web browser without signing up or installing software. Your conversation history (**`历史对话`**) and any custom third-party API settings are saved locally in your browser (**`本地自动保存`**).
+Absolutely not. You can open [https://yueyuntranslate.ai.studio/](https://yueyuntranslate.ai.studio/) directly in a desktop web browser without signing up or installing software. Your conversation history (**`历史对话`**) and any custom third-party API settings are saved locally in your browser (**`本地自动保存`**).
 
 ## 2. Why didn't my video start translating immediately after I uploaded it?
 
