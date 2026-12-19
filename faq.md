@@ -26,3 +26,7 @@ In **`视频翻译模式`**, click **`管理`** on the **`戏曲知识库`** bar
 ## 6. Can I adjust the translation style for different audiences?
 
 Yes. Click **`Skill 技能`** at the bottom-left of the **`AI 对话模式`** composer to open **`Skill 技能中心`**. You can select one of the four official presets—**`越剧雅韵 · 经典戏曲英译`**, **`通俗自然 · 国际大众现代译本`**, **`戏曲学术 · 忠实直译与行当注解`**, or **`出海社媒 · TikTok/Shorts精炼字幕`**—or upload your own `.md` / `.txt` skill file. The active Skill applies across both **`AI 对话模式`** and **`视频翻译模式`**.
+
+## 7. What if I find errors about API connection?
+
+Alright,u good
