@@ -40,6 +40,7 @@ Yueyun AI Agent is a web-based multimodal AI assistant designed for Yueju Opera 
 | [README.md](README.md) | Project introduction, feature overview, and documentation navigation |
 | [quick-start.md](quick-start.md) | First complete task: generate an English-subtitled Yueju Opera MP4 video |
 | [user-guide.md](user-guide.md) | Two extended tasks: AI Chat bilingual translation and Opera Knowledge Base management |
+| [faq.md](faq.md) | Frequently asked questions and troubleshooting for Video Translation and AI Chat |
 | [index.html](index.html) | Interactive Docs-as-Code web portal for browsing all guides and screenshots |
 | [assets/](assets/README.md) | Verified UI screenshots and banner graphics referenced by the guides |
 
@@ -47,6 +48,7 @@ Yueyun AI Agent is a web-based multimodal AI assistant designed for Yueju Opera 
 
 - [Quick start](quick-start.md) — Import a Chinese-subtitled Yueju Opera video and produce an English-subtitled MP4.
 - [User guide](user-guide.md) — Translate opera lines or uploaded files in AI Chat Mode and manage authoritative translations in the Opera Knowledge Base.
+- [FAQ](faq.md) — Answers to common questions on video upload triggers, supported formats, knowledge-base matching, Skills, and API errors.
 
 ## Service & Testing Notes
 
