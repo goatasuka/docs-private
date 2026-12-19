@@ -181,7 +181,7 @@
         <div class="logo">越</div>
         <div>
           <h1>Yueyun AI Agent Documentation</h1>
-          <p>越韵AI翻译智能体 · Interactive Docs-as-Code Portal (README · Quick Start · User Guide)</p>
+          <p>越韵AI翻译智能体 · Interactive Docs-as-Code Portal (README · Quick Start · User Guide · FAQ)</p>
         </div>
       </div>
       <div class="header-actions">
@@ -209,6 +209,10 @@
         <button class="nav-btn" id="nav-userguide" onclick="selectDoc('userguide')">
           <span>📘 user-guide.md</span>
           <span class="badge">Session 6</span>
+        </button>
+        <button class="nav-btn" id="nav-faq" onclick="selectDoc('faq')">
+          <span>❓ faq.md</span>
+          <span class="badge">Session 7</span>
         </button>
 
         <div class="sidebar-title" style="margin-top:14px;">
@@ -350,6 +354,10 @@
                     <td style="padding:8px 12px;" class="muted">Two extended tasks: AI Chat bilingual translation and Opera Knowledge Base management</td>
                   </tr>
                   <tr style="border-bottom:1px solid var(--border);">
+                    <td style="padding:8px 12px;"><a href="javascript:void(0)" onclick="selectDoc('faq')"><code>faq.md</code></a></td>
+                    <td style="padding:8px 12px;" class="muted">Frequently asked questions and troubleshooting for Video Translation and AI Chat</td>
+                  </tr>
+                  <tr style="border-bottom:1px solid var(--border);">
                     <td style="padding:8px 12px;"><code>index.html</code></td>
                     <td style="padding:8px 12px;" class="muted">Interactive Docs-as-Code web portal for browsing all guides and screenshots</td>
                   </tr>
@@ -362,7 +370,7 @@
             </div>
 
             <h3>Guides</h3>
-            <div class="grid-2">
+            <div class="grid-3">
               <button class="guide-card" onclick="selectDoc('quickstart')">
                 <div class="guide-card-title"><span>🚀 Quick start (quick-start.md)</span><span>→</span></div>
                 <div class="muted" style="font-size:12.5px;">Import a Chinese-subtitled Yueju Opera video and produce an English-subtitled MP4.</div>
@@ -370,6 +378,10 @@
               <button class="guide-card" onclick="selectDoc('userguide')">
                 <div class="guide-card-title"><span>📘 User guide (user-guide.md)</span><span>→</span></div>
                 <div class="muted" style="font-size:12.5px;">Translate opera lines or uploaded files in AI Chat Mode and manage authoritative translations in the Opera Knowledge Base.</div>
+              </button>
+              <button class="guide-card" onclick="selectDoc('faq')">
+                <div class="guide-card-title"><span>❓ FAQ (faq.md)</span><span>→</span></div>
+                <div class="muted" style="font-size:12.5px;">Common questions on upload triggers, supported formats, knowledge-base matching, Skills, and API errors.</div>
               </button>
             </div>
 
@@ -494,6 +506,51 @@
                 <span><strong><code>实时命中测试沙盒</code></strong> displays your matched authoritative English translation, and the <strong><code>戏曲知识库</code></strong> status bar in <strong><code>视频翻译模式</code></strong> updates its total file or entry count.</span>
               </label>
             </div>
+
+            <div style="margin-top:18px;text-align:right;">
+              <button class="btn" onclick="selectDoc('faq')">Next: FAQ (faq.md) →</button>
+            </div>
+          </article>
+
+          <!-- faq.md -->
+          <article id="doc-faq" class="hidden">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+              <code>Session 7 · FAQ (Added via PR)</code>
+              <div style="display:flex;gap:12px;font-size:12px;">
+                <a href="javascript:void(0)" onclick="selectDoc('userguide')">← User guide</a>
+                <a href="javascript:void(0)" onclick="selectDoc('readme')">README.md</a>
+              </div>
+            </div>
+            <h2>Frequently Asked Questions (FAQ)</h2>
+            <p class="muted">Common questions and verified troubleshooting notes for using <strong>Yueyun AI Agent</strong> (<a href="https://yueyuntranslate.ai.studio/" target="_blank" rel="noopener noreferrer">https://yueyuntranslate.ai.studio/</a>).</p>
+
+            <div style="display:grid;gap:12px;margin-top:16px;">
+              <div class="box">
+                <strong>1. Do I need an account or local installation to use Yueyun AI Agent?</strong>
+                <div class="muted" style="margin-top:6px;">No. You can open <a href="https://yueyuntranslate.ai.studio/" target="_blank" rel="noopener noreferrer">https://yueyuntranslate.ai.studio/</a> directly in a desktop web browser without signing up or installing software. Your conversation history (<code>历史对话</code>) and custom third-party API settings are saved locally in your browser (<code>本地自动保存</code>).</div>
+              </div>
+              <div class="box">
+                <strong>2. Why didn't my video start translating immediately after I uploaded it?</strong>
+                <div class="muted" style="margin-top:6px;">Selecting or dropping a video file only loads it into the <code>视频翻译模式</code> workspace, where the status reads <code>等待识别与字幕生成</code>. To start audio transcription, knowledge-base matching, and timestamp alignment, click <code>开始识别</code> in the top-right toolbar.</div>
+              </div>
+              <div class="box">
+                <strong>3. What video formats and file sizes are supported in Video Translation Mode?</strong>
+                <div class="muted" style="margin-top:6px;"><code>视频翻译模式</code> accepts <code>MP4</code>, <code>MOV</code>, <code>WebM</code>, and <code>MKV</code> files up to <code>500MB</code>. You can set <code>目标翻译语言</code> to <code>自动检测原声 → 英语 (English)</code> for English subtitles or keep the default <code>中英双语互译 (自动识别中/英互译)</code> for bilingual subtitles—either before or after loading your video.</div>
+              </div>
+              <div class="box">
+                <strong>4. What should I do if I see a peak-traffic notice or a prepayment credit (<code>402 RESOURCE_EXHAUSTED</code>) error?</strong>
+                <div class="muted" style="margin-top:6px;">• <strong>Peak traffic:</strong> Click <code>切换到备选模型重试</code> next to the error banner (switches from <code>Gemini 3.1 Flash Lite</code> to <code>Gemini 3.1 Flash</code> and retries), or switch models via <code>当前模型</code>.</div>
+                <div class="muted" style="margin-top:4px;">• <strong>Credit depletion (<code>402 RESOURCE_EXHAUSTED</code>):</strong> Built-in Gemini requests rely on server-side quota. While waiting for server credits, you can still use <code>AI 对话模式</code> by clicking <code>接入模型</code> and connecting your own OpenAI-compatible API key (DeepSeek, OpenAI, or Qwen).</div>
+              </div>
+              <div class="box">
+                <strong>5. How can I ensure classic Yueju Opera lyrics use authoritative English translations?</strong>
+                <div class="muted" style="margin-top:6px;">In <code>视频翻译模式</code>, click <code>管理</code> on the <code>戏曲知识库</code> bar to open <code>戏曲与台词知识库管理</code>. It comes pre-mounted with <code>《红楼梦·天上掉下个林妹妹》经典译本.xlsx</code> (10 entries by Yang Xianyi &amp; Gladys Yang). Click <code>+ 添加词条</code> or <code>上传 Excel 知识库</code> (<code>.xlsx</code>, <code>.xls</code>, <code>.csv</code>), then test matches in <code>实时命中测试沙盒</code>.</div>
+              </div>
+              <div class="box">
+                <strong>6. Can I adjust the translation style for different audiences?</strong>
+                <div class="muted" style="margin-top:6px;">Yes. Click <code>Skill 技能</code> at the bottom-left of the <code>AI 对话模式</code> composer to open <code>Skill 技能中心</code>. Choose one of the 4 official presets—<code>越剧雅韵 · 经典戏曲英译</code>, <code>通俗自然 · 国际大众现代译本</code>, <code>戏曲学术 · 忠实直译与行当注解</code>, or <code>出海社媒 · TikTok/Shorts精炼字幕</code>—or upload your own <code>.md</code> / <code>.txt</code> skill file. The active Skill applies across both modes.</div>
+              </div>
+            </div>
           </article>
         </div>
 
@@ -555,6 +612,7 @@ Yueyun AI Agent is a web-based multimodal AI assistant designed for Yueju Opera 
 | [README.md](README.md) | Project introduction, feature overview, and documentation navigation |
 | [quick-start.md](quick-start.md) | First complete task: generate an English-subtitled Yueju Opera MP4 video |
 | [user-guide.md](user-guide.md) | Two extended tasks: AI Chat bilingual translation and Opera Knowledge Base management |
+| [faq.md](faq.md) | Frequently asked questions and troubleshooting for Video Translation and AI Chat |
 | [index.html](index.html) | Interactive Docs-as-Code web portal for browsing all guides and screenshots |
 | [assets/](assets/README.md) | Verified UI screenshots and banner graphics referenced by the guides |
 
@@ -562,6 +620,7 @@ Yueyun AI Agent is a web-based multimodal AI assistant designed for Yueju Opera 
 
 - [Quick start](quick-start.md) — Import a Chinese-subtitled Yueju Opera video and produce an English-subtitled MP4.
 - [User guide](user-guide.md) — Translate opera lines or uploaded files in AI Chat Mode and manage authoritative translations in the Opera Knowledge Base.
+- [FAQ](faq.md) — Answers to common questions on video upload triggers, supported formats, knowledge-base matching, Skills, and API errors.
 
 ## Service & Testing Notes
 
@@ -646,15 +705,43 @@ Reference: [GitHub Hello World tutorial](https://docs.github.com/en/get-started/
 
 ### Check the result
 
-- **\`实时命中测试沙盒\`** displays your matched authoritative English translation, and the **\`戏曲知识库\`** status bar in **\`视频翻译模式\`** updates its total file or entry count.`
+- **\`实时命中测试沙盒\`** displays your matched authoritative English translation, and the **\`戏曲知识库\`** status bar in **\`视频翻译模式\`** updates its total file or entry count.`,
+      faq: `# Frequently Asked Questions (FAQ)
+
+Common questions and verified troubleshooting notes for using **Yueyun AI Agent** ([https://yueyuntranslate.ai.studio/](https://yueyuntranslate.ai.studio/)).
+
+## 1. Do I need an account or local installation to use Yueyun AI Agent?
+
+No. You can open [https://yueyuntranslate.ai.studio/](https://yueyuntranslate.ai.studio/) directly in a desktop web browser without signing up or installing software. Your conversation history (**\`历史对话\`**) and custom third-party API settings are saved locally in your browser (**\`本地自动保存\`**).
+
+## 2. Why didn't my video start translating immediately after I uploaded it?
+
+Selecting or dropping a video file only loads it into the **\`视频翻译模式\`** workspace, where the status reads **\`等待识别与字幕生成\`**. To start audio transcription, knowledge-base matching, and timestamp alignment, click **\`开始识别\`** in the top-right toolbar.
+
+## 3. What video formats and file sizes are supported in Video Translation Mode?
+
+**\`视频翻译模式\`** accepts **\`MP4\`**, **\`MOV\`**, **\`WebM\`**, and **\`MKV\`** files up to **\`500MB\`**. You can set **\`目标翻译语言\`** to **\`自动检测原声 → 英语 (English)\`** for English subtitles or keep the default **\`中英双语互译 (自动识别中/英互译)\`** for bilingual subtitles—either before or after loading your video.
+
+## 4. What should I do if I see a peak-traffic notice or a prepayment credit (\`402 RESOURCE_EXHAUSTED\`) error?
+
+- **Peak traffic in Video Translation Mode**: Click **\`切换到备选模型重试\`** next to the error banner (this switches from **\`Gemini 3.1 Flash Lite\`** to **\`Gemini 3.1 Flash\`** and retries), or switch models manually via the **\`当前模型\`** menu.
+- **Built-in Gemini credit depletion (\`402 RESOURCE_EXHAUSTED\`)**: Built-in Gemini requests rely on the web app's server-side quota. While waiting for server credits to be replenished, you can still use **\`AI 对话模式\`** by clicking **\`接入模型\`** and connecting your own OpenAI-compatible API key (such as DeepSeek, OpenAI, or Qwen).
+
+## 5. How can I ensure classic Yueju Opera lyrics use authoritative English translations?
+
+In **\`视频翻译模式\`**, click **\`管理\`** on the **\`戏曲知识库\`** bar to open **\`戏曲与台词知识库管理\`**. The workspace comes pre-mounted with \`《红楼梦·天上掉下个林妹妹》经典译本.xlsx\` (10 authoritative bilingual entries by Yang Xianyi & Gladys Yang). You can click **\`+ 添加词条\`** or **\`上传 Excel 知识库\`** (\`.xlsx\`, \`.xls\`, \`.csv\`), then verify matches with **\`实时命中测试沙盒\`**.
+
+## 6. Can I adjust the translation style for different audiences?
+
+Yes. Click **\`Skill 技能\`** at the bottom-left of the **\`AI 对话模式\`** composer to open **\`Skill 技能中心\`**. You can select one of the four official presets—**\`越剧雅韵 · 经典戏曲英译\`**, **\`通俗自然 · 国际大众现代译本\`**, **\`戏曲学术 · 忠实直译与行当注解\`**, or **\`出海社媒 · TikTok/Shorts精炼字幕\`**—or upload your own \`.md\` / \`.txt\` skill file. The active Skill applies across both **\`AI 对话模式\`** and **\`视频翻译模式\`**.`
     };
 
-    const NAMES = { readme: 'README.md', quickstart: 'quick-start.md', userguide: 'user-guide.md' };
+    const NAMES = { readme: 'README.md', quickstart: 'quick-start.md', userguide: 'user-guide.md', faq: 'faq.md' };
     let cur = 'readme';
 
     function selectDoc(key) {
       cur = key;
-      ['readme', 'quickstart', 'userguide'].forEach(k => {
+      ['readme', 'quickstart', 'userguide', 'faq'].forEach(k => {
         document.getElementById('doc-' + k).classList.toggle('hidden', k !== key);
         document.getElementById('nav-' + k).classList.toggle('active', k === key);
       });
